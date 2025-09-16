@@ -1,0 +1,59 @@
+Streamlit "Global Livability Radar" Comparison App
+1. Project Objective
+To create an interactive web application using Streamlit that allows users to compare the "livability" of different countries. The primary visualization method will be side-by-side radar charts (also known as spider charts), enabling easy comparison across multiple metrics.
+
+2. Core Concept
+The app, themed "The World's Most Livable Countries," will fetch a dataset of country-level statistics. Users will select up to five countries and a set of "livability" metrics. The application will then generate a radar chart for each selected country and display them in a row for direct visual comparison.
+
+3. Tech Stack
+Backend/Framework: Python, Streamlit
+
+Data Manipulation: Pandas
+
+Visualization: Plotly Express (preferred for interactivity) or Matplotlib
+
+Data Source: A pre-compiled CSV file or direct API connections to sources like the World Bank, OECD, or Numbeo. For initial development, a static CSV is recommended.
+
+4. Key Features & UI Flow
+A. User Interface (UI) in the Sidebar (st.sidebar)
+
+App Title & Tagline:
+
+Title: Global Livability Radar
+
+Tagline: Compare the world's most livable countries.
+
+Country Selector:
+
+Use st.multiselect to allow users to choose the countries they want to compare.
+
+Constraint: Limit the selection to a maximum of five countries to keep the layout clean. Provide a helpful message if the user tries to select more than five.
+
+Metric (Spoke) Selector:
+
+Use st.multiselect for users to choose which metrics will appear as spokes on the radar charts.
+
+Provide a default selection of 5-7 key metrics (e.g., GDP, Life Expectancy, Safety Index).
+
+B. Main Panel Display
+
+Conditional Display: If no countries are selected, display a message like: "Please select one or more countries from the sidebar to begin."
+
+Side-by-Side Chart Layout:
+
+When countries are selected, dynamically create a layout using st.columns. The number of columns should equal the number of selected countries.
+
+For each selected country:
+
+Inside its respective column, display the country's name as a header (st.header or st.subheader).
+
+Generate and display the radar chart for that country using the user-selected metrics.
+
+Ensure all charts use the same scale (e.g., 0-100) for accurate comparison.
+
+Data Table Display:
+
+Below the charts, include an st.expander titled "View Raw & Normalized Data".
+
+Inside the expander, display a Pandas DataFrame showing the raw values and the normalized scores for the selected countries and metrics. This adds transparency.
+
